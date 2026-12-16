@@ -3,15 +3,32 @@
   root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Tema terang/gelap
-  var btn = document.getElementById('theme');
-  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  btn.addEventListener('click', function () {
-    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    var next = cur === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-  });
+// Tema terang/gelap
+var btn = document.getElementById('theme');
+
+// Default selalu Light Mode jika belum ada preferensi tersimpan
+try {
+  var saved = localStorage.getItem('theme');
+
+  if (saved) {
+    root.setAttribute('data-theme', saved);
+  } else {
+    root.setAttribute('data-theme', 'light');
+  }
+} catch (e) {
+  root.setAttribute('data-theme', 'light');
+}
+
+btn.addEventListener('click', function () {
+  var cur = root.getAttribute('data-theme') || 'light';
+  var next = cur === 'dark' ? 'light' : 'dark';
+
+  root.setAttribute('data-theme', next);
+
+  try {
+    localStorage.setItem('theme', next);
+  } catch (e) {}
+});
 
   // Foto hero: ketuk untuk ganti di layar sentuh
   var photo = document.getElementById('photo');
